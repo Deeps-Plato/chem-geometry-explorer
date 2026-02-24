@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molecular Geometry Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <main>
+    <header class="hero card reveal">
+      <p class="eyebrow">Chemistry Learning Tool</p>
+      <h1>Molecular and Electron Geometry Explorer</h1>
+      <p class="subtitle">
+        Learn VSEPR shapes with simple explanations and live diagrams.
+        Pick a geometry, compare electron vs molecular shape, and practice with examples.
+      </p>
+    </header>
+
+    <section class="controls card reveal">
+      <div class="field-row">
+        <label for="geometry-select">Choose AXE pattern</label>
+        <select id="geometry-select" aria-label="Choose AXE pattern"></select>
+      </div>
+      <div class="field-row">
+        <label for="example-select">Jump to molecule example</label>
+        <select id="example-select" aria-label="Choose molecule example"></select>
+      </div>
+      <div class="field-row">
+        <label for="view-mode">Diagram style</label>
+        <select id="view-mode" aria-label="Choose diagram style">
+          <option value="ball">Ball-and-stick</option>
+          <option value="domain">Electron-domain emphasis</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="metrics reveal" aria-live="polite">
+      <article class="metric card">
+        <h2 id="molecular-geometry">Molecular Geometry</h2>
+        <p id="shape-summary">-</p>
+      </article>
+      <article class="metric card">
+        <h2>Electron Geometry</h2>
+        <p id="electron-geometry">-</p>
+      </article>
+      <article class="metric card">
+        <h2>Bond Angle (Typical)</h2>
+        <p id="bond-angle">-</p>
+      </article>
+      <article class="metric card">
+        <h2>Steric Number</h2>
+        <p id="steric-number">-</p>
+      </article>
+    </section>
+
+    <section class="diagrams reveal">
+      <article class="diagram card">
+        <h3>Electron-Domain Geometry</h3>
+        <p class="hint">Atoms and lone pairs are shown.</p>
+        <svg id="electron-svg" viewBox="0 0 360 300" role="img" aria-label="Electron geometry diagram"></svg>
+      </article>
+      <article class="diagram card">
+        <h3>Molecular Geometry</h3>
+        <p class="hint">Only atom positions are shown.</p>
+        <svg id="molecular-svg" viewBox="0 0 360 300" role="img" aria-label="Molecular geometry diagram"></svg>
+      </article>
+    </section>
+
+    <section class="concepts card reveal">
+      <h3>Why This Shape?</h3>
+      <ul id="logic-list"></ul>
+    </section>
+
+    <section class="learn-grid reveal">
+      <article class="card">
+        <h3>Easy Steps To Predict Geometry</h3>
+        <ol>
+          <li>Draw the Lewis structure and choose the central atom.</li>
+          <li>Count electron domains around the center (bonds + lone pairs).</li>
+          <li>Use domains to get the electron geometry.</li>
+          <li>Ignore lone pairs to get the molecular geometry.</li>
+          <li>Adjust expected bond angle if lone pairs are present.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>Memory Tips</h3>
+        <ul>
+          <li><strong>More lone pairs = more compression</strong> of bond angles.</li>
+          <li><strong>Same domains, different shape:</strong> electron geometry stays fixed while molecular geometry changes.</li>
+          <li><strong>AXE notation:</strong> A = central atom, X = bonded atoms, E = lone pairs.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="quiz card reveal">
+      <h3>Quick Practice</h3>
+      <p id="quiz-question">Press start to get a geometry challenge.</p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <button id="quiz-btn" type="button">Start Quiz</button>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
